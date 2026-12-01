@@ -36,6 +36,7 @@ const ogImageAlt = `${site.name}, backend developer. Java, Spring Boot, PostgreS
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="wrap site-header">
       <a class="brand" href="/">ky<span>builds</span></a>
       <nav aria-label="Main">
@@ -44,11 +45,16 @@ const ogImageAlt = `${site.name}, backend developer. Java, Spring Boot, PostgreS
         <a href="/#contact">Contact</a>
       </nav>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="wrap site-footer">
-      © {new Date().getFullYear()} {site.name}
+      <p class="copyright">© {new Date().getFullYear()} {site.name}</p>
+      <ul class="footer-links">
+        <li><a href={site.github}>GitHub</a></li>
+        <li><a href={site.linkedin}>LinkedIn</a></li>
+        {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+      </ul>
     </footer>
   </body>
 </html>

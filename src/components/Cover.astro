@@ -1,22 +1,48 @@
 ---
 // Project cover. `cover` in the project's frontmatter is one image path, or a
 // list of portrait screenshots shown side by side. Without it, a tinted panel
-// with the project name is shown.
+// with the project name is shown. `coverWide`, if given, replaces a single
+// cover at desktop widths (used for a detailed diagram whose `cover` is compact).
+// `decorative` empties every alt, for places where the image sits inside a link
+// that is already named by its text (the home page cards).
+// `eager` loads the images straight away with high priority, for the cover at
+// the top of a project page; elsewhere covers load lazily.
+// Every image carries its intrinsic width and height, read from the file at
+// build time, so its space is reserved before it loads.
+import { imageSize } from '../lib/image-size';
+
 interface Props {
   title: string;
   order: number;
   cover?: string | string[];
+  coverWide?: string;
   coverAlt?: string;
+  decorative?: boolean;
+  eager?: boolean;
 }
 
-const { title, order, cover, coverAlt } = Astro.props;
+const { title, order, cover, coverWide, coverAlt, decorative = false, eager = false } = Astro.props;
 const hues = [162, 28, 215, 280];
 const hue = hues[(order - 1) % hues.length];
 const images = cover ? [cover].flat() : [];
-const alt = coverAlt ?? `${title} preview`;
+const alt = decorative ? '' : (coverAlt ?? `${title} preview`);
+const wide = images.length === 1 ? coverWide : undefined;
+const loading = eager ? 'eager' : 'lazy';
+const priority = eager ? 'high' : undefined;
 ---
 
 <div class:list={['cover', { image: images.length === 1, phones: images.length > 1 }]} style={`--hue:${hue}`}>
   {images.length === 0 && <span aria-hidden="true">{title}</span>}
-  {images.map((src, i) => <img src={src} alt={i === 0 ? alt : ''} loading="lazy" />)}
+  {
+    wide ? (
+      <picture>
+        <source media="(min-width: 44rem)" srcset={wide} {...imageSize(wide)} />
+        <img src={images[0]} alt={alt} loading={loading} fetchpriority={priority} {...imageSize(images[0])} />
+      </picture>
+    ) : (
+      images.map((src, i) => (
+        <img src={src} alt={i === 0 ? alt : ''} loading={loading} fetchpriority={priority} {...imageSize(src)} />
+      ))
+    )
+  }
 </div>

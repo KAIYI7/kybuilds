@@ -2,14 +2,19 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
+import { imageSize } from '../../lib/image-size';
 import { site } from '../../site';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  // "Next" follows the order field and wraps from the last project to the first.
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
 }
 
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const { Content } = await render(project);
 const {
   title,
@@ -20,6 +25,7 @@ const {
   repo,
   summary,
   cover,
+  coverWide,
   coverAlt,
   coverLabel,
   coverCaption,
@@ -38,8 +44,8 @@ const {
       </ul>
       <a class="btn" href={repo}>View source on GitHub</a>
     </div>
-    <figure class="project-cover">
-      <Cover title={title} order={order} cover={cover} coverAlt={coverAlt} />
+    <figure class="project-cover media">
+      <Cover title={title} order={order} cover={cover} coverWide={coverWide} coverAlt={coverAlt} eager />
       {
         (coverLabel || coverCaption) && (
           <figcaption>
@@ -57,20 +63,32 @@ const {
         <section class="gallery">
           <h2>Screenshots</h2>
           {gallery.map((g) => (
-            <figure>
-              <a href={g.src}>
-                <img src={g.src} alt={g.alt} loading="lazy" />
-              </a>
-              {(g.label || g.caption) && (
-                <figcaption>
-                  {g.label && <span class="caption-label">{g.label}</span>}
-                  {g.caption && <span class="caption-text">{g.caption}</span>}
-                </figcaption>
-              )}
+            <figure class="media">
+              {/* The image stays an image (announced by its alt). Clicking it opens
+                  the file through a mouse-only overlay; keyboard and screen-reader
+                  users reach the same file through the "Open full size" link. */}
+              <div class="shot">
+                <img src={g.src} alt={g.alt} loading="lazy" {...imageSize(g.src)} />
+                <a class="shot-link" href={g.src} tabindex="-1" aria-hidden="true"></a>
+              </div>
+              <figcaption>
+                {g.label && <span class="caption-label">{g.label}</span>}
+                {g.caption && <span class="caption-text">{g.caption}</span>}
+                <a class="full-size" href={g.src} aria-label={`Open ${g.label ?? 'screenshot'} full size`}>
+                  Open full size <span aria-hidden="true">↗</span>
+                </a>
+              </figcaption>
             </figure>
           ))}
         </section>
       )
     }
+    <nav class="project-end" aria-label="Project navigation">
+      <a class="btn primary" href={repo}>View source on GitHub</a>
+      <div class="project-end-links">
+        <a href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+        <a href={`/projects/${next.id}/`}>Next: {next.data.title} <span aria-hidden="true">→</span></a>
+      </div>
+    </nav>
   </div>
 </Base>

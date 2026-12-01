@@ -6,11 +6,16 @@ order: 1
 stack: [Java, Spring Boot, PostgreSQL, Apache Kafka, Docker, React]
 repo: https://github.com/KAIYI7/KaiPay
 summary: A simulated payment platform built around a transactional outbox, crash-recoverable authorization and double-entry accounting.
-cover: /projects/kaipay/dashboard.jpg
-coverAlt: KaiPay merchant dashboard showing simulated balance, gross volume, fees, refunds and a list of recent payments with their statuses.
-coverLabel: Merchant dashboard
-coverCaption: Simulated balance, gross volume, fees and refunds in MYR, above the merchant's recent payments and their statuses.
+cover: /projects/kaipay/payment-flow-compact.svg
+coverWide: /projects/kaipay/payment-flow.svg
+coverAlt: "Diagram of the KaiPay payment flow. The API writes a payment, or a capture or refund with its double-entry ledger journal, together with an outbox row in one PostgreSQL transaction. An outbox publisher claims due rows and publishes them to Kafka. The authorization consumer commits the result with a deduplication marker, and failed deliveries go to retry and dead-letter topics."
+coverLabel: Payment flow
+coverCaption: A payment, capture or refund and its outbox row commit in one PostgreSQL transaction, and a separate publisher then sends the event to Kafka.
 gallery:
+  - src: /projects/kaipay/dashboard.jpg
+    alt: KaiPay merchant dashboard showing simulated balance, gross volume, fees, refunds and a list of recent payments with their statuses.
+    label: Merchant dashboard
+    caption: Simulated balance, gross volume, fees and refunds in MYR, above the merchant's recent payments and their statuses.
   - src: /projects/kaipay/outbox-stream.jpg
     alt: Outbox stream view listing payment events with their type, status, retry count and publish time.
     label: Outbox stream

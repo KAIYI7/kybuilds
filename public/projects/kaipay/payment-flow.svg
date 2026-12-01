@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" role="img" aria-labelledby="t d">
+<title id="t">KaiPay payment flow</title>
+<desc id="d">The API writes a payment, or a capture or refund with its double-entry ledger journal, together with an outbox row in one PostgreSQL transaction. An outbox publisher claims due rows and publishes them to Kafka. The authorization consumer commits the result with a deduplication marker, and failed deliveries go to retry and dead-letter topics.</desc>
+<style>
+  :root, svg {
+    --bg: #f2efe9; --box: #ffffff; --text: #1c1b19; --muted: #66625c;
+    --border: #d6d1c8; --accent: #0f6e56; --accent-soft: #e3f1ec; --line: #8a857d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root, svg {
+      --bg: #1a1b19; --box: #22241f; --text: #ecebe6; --muted: #a09d95;
+      --border: #3a3d37; --accent: #5fd0ae; --accent-soft: #1d2f29; --line: #7d7a73;
+    }
+  }
+  .bg { fill: var(--bg); }
+  .box { fill: var(--box); stroke: var(--border); stroke-width: 1.5; }
+  .box.key { fill: var(--accent-soft); stroke: var(--accent); }
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; fill: var(--text); }
+  .t { font-weight: 650; }
+  .s { fill: var(--muted); }
+  .m { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace; }
+  .lbl { fill: var(--muted); }
+  .ln { stroke: var(--line); stroke-width: 1.75; fill: none; }
+  .ln.dash { stroke-dasharray: 5 4; }
+  .ah { fill: var(--line); }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="bg" width="940" height="520"/>
+<rect class="box" x="25" y="30" width="230" height="190" rx="8"/>
+<text x="140.0" y="94.72" class="t" font-size="19" text-anchor="middle">REST API</text>
+<text x="140.0" y="123.84" class="m" font-size="15" text-anchor="middle">POST /v1/payments</text>
+<text x="140.0" y="145.84" class="m" font-size="15" text-anchor="middle">…/capture</text>
+<text x="140.0" y="167.84" class="m" font-size="15" text-anchor="middle">…/refunds</text>
+<rect class="box key" x="355" y="30" width="230" height="190" rx="8"/>
+<text x="470.0" y="83.72" class="t" font-size="19" text-anchor="middle">PostgreSQL</text>
+<text x="470.0" y="112.84" class="m" font-size="15" text-anchor="middle">payments</text>
+<text x="470.0" y="134.84" class="m" font-size="15" text-anchor="middle">payment_events_outbox</text>
+<text x="470.0" y="156.84" class="m" font-size="15" text-anchor="middle">ledger_entries</text>
+<text x="470.0" y="178.84" class="s" font-size="15" text-anchor="middle">balanced double-entry, in sen</text>
+<rect class="box" x="685" y="30" width="230" height="190" rx="8"/>
+<text x="800.0" y="94.72" class="t" font-size="19" text-anchor="middle">Outbox publisher</text>
+<text x="800.0" y="123.84" class="s" font-size="15" text-anchor="middle">polls every 500 ms</text>
+<text x="800.0" y="145.84" class="m" font-size="15" text-anchor="middle">FOR UPDATE SKIP LOCKED</text>
+<text x="800.0" y="167.84" class="s" font-size="15" text-anchor="middle">waits for broker ack</text>
+<rect class="box" x="685" y="320" width="230" height="170" rx="8"/>
+<text x="800.0" y="385.72" class="t" font-size="19" text-anchor="middle">Kafka</text>
+<text x="800.0" y="414.84" class="m" font-size="15" text-anchor="middle">kaipay.payment.requests</text>
+<text x="800.0" y="436.84" class="s" font-size="15" text-anchor="middle">keyed by payment or refund ID</text>
+<rect class="box" x="355" y="320" width="230" height="170" rx="8"/>
+<text x="470.0" y="374.72" class="t" font-size="19" text-anchor="middle">Authorization consumer</text>
+<text x="470.0" y="403.84" class="s" font-size="15" text-anchor="middle">simulated authorizer</text>
+<text x="470.0" y="425.84" class="s" font-size="15" text-anchor="middle">result + dedup marker</text>
+<text x="470.0" y="447.84" class="s" font-size="15" text-anchor="middle">acks after commit</text>
+<rect class="box" x="25" y="320" width="230" height="170" rx="8"/>
+<text x="140.0" y="385.72" class="t" font-size="19" text-anchor="middle">Retry and DLT topics</text>
+<text x="140.0" y="414.84" class="m" font-size="15" text-anchor="middle">-retry: 3 attempts</text>
+<text x="140.0" y="436.84" class="m" font-size="15" text-anchor="middle">-dlt: diagnostics</text>
+<path class="ln" d="M259 125.0 L349 125.0" marker-end="url(#a)"/>
+<text x="305.0" y="99.0" class="lbl" font-size="14" text-anchor="middle">one</text>
+<text x="305.0" y="116.0" class="lbl" font-size="14" text-anchor="middle">transaction</text>
+<path class="ln" d="M589 125.0 L679 125.0" marker-end="url(#a)"/>
+<text x="635.0" y="99.0" class="lbl" font-size="14" text-anchor="middle">claims</text>
+<text x="635.0" y="116.0" class="lbl" font-size="14" text-anchor="middle">due rows</text>
+<path class="ln" d="M800.0 224 L800.0 314" marker-end="url(#a)"/>
+<text x="810.0" y="275.0" class="lbl" font-size="14" text-anchor="start">publish</text>
+<path class="ln" d="M681 405.0 L591 405.0" marker-end="url(#a)"/>
+<text x="635.0" y="396.0" class="lbl" font-size="14" text-anchor="middle">consume</text>
+<path class="ln" d="M470.0 316 L470.0 226" marker-end="url(#a)"/>
+<text x="480.0" y="266.0" class="lbl" font-size="14" text-anchor="start">final status</text>
+<text x="480.0" y="283.0" class="lbl" font-size="14" text-anchor="start">+ dedup marker</text>
+<path class="ln" d="M351 387.0 L261 387.0" marker-end="url(#a)"/>
+<text x="305.0" y="378.0" class="lbl" font-size="14" text-anchor="middle">failure</text>
+<path class="ln dash" d="M259 423.0 L349 423.0" marker-end="url(#a)"/>
+<text x="305.0" y="445.0" class="lbl" font-size="14" text-anchor="middle">retry</text>
+</svg>

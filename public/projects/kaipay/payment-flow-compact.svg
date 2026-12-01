@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" width="440" height="330" role="img" aria-labelledby="t d">
+<title id="t">KaiPay payment flow</title>
+<desc id="d">The API writes a payment, or a capture or refund with its double-entry ledger journal, together with an outbox row in one PostgreSQL transaction. An outbox publisher claims due rows and publishes them to Kafka. The authorization consumer commits the result with a deduplication marker, and failed deliveries go to retry and dead-letter topics.</desc>
+<style>
+  :root, svg {
+    --bg: #f2efe9; --box: #ffffff; --text: #1c1b19; --muted: #66625c;
+    --border: #d6d1c8; --accent: #0f6e56; --accent-soft: #e3f1ec; --line: #8a857d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root, svg {
+      --bg: #1a1b19; --box: #22241f; --text: #ecebe6; --muted: #a09d95;
+      --border: #3a3d37; --accent: #5fd0ae; --accent-soft: #1d2f29; --line: #7d7a73;
+    }
+  }
+  .bg { fill: var(--bg); }
+  .box { fill: var(--box); stroke: var(--border); stroke-width: 1.5; }
+  .box.key { fill: var(--accent-soft); stroke: var(--accent); }
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; fill: var(--text); }
+  .t { font-weight: 650; }
+  .s { fill: var(--muted); }
+  .m { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace; }
+  .lbl { fill: var(--muted); }
+  .ln { stroke: var(--line); stroke-width: 1.75; fill: none; }
+  .ln.dash { stroke-dasharray: 5 4; }
+  .ah { fill: var(--line); }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="bg" width="440" height="330"/>
+<rect class="box" x="0.0" y="10" width="128" height="150" rx="8"/>
+<text x="64.0" y="58.34" class="t" font-size="18" text-anchor="middle">API</text>
+<text x="64.0" y="84.18" class="s" font-size="15" text-anchor="middle">create</text>
+<text x="64.0" y="103.18" class="s" font-size="15" text-anchor="middle">capture</text>
+<text x="64.0" y="122.18" class="s" font-size="15" text-anchor="middle">refund</text>
+<rect class="box key" x="156.0" y="10" width="128" height="150" rx="8"/>
+<text x="220.0" y="48.84" class="t" font-size="18" text-anchor="middle">PostgreSQL</text>
+<text x="220.0" y="74.68" class="s" font-size="15" text-anchor="middle">payment or</text>
+<text x="220.0" y="93.68" class="s" font-size="15" text-anchor="middle">ledger journal</text>
+<text x="220.0" y="112.68" class="s" font-size="15" text-anchor="middle">+ outbox row,</text>
+<text x="220.0" y="131.68" class="s" font-size="15" text-anchor="middle">one transaction</text>
+<rect class="box" x="312.0" y="10" width="128" height="150" rx="8"/>
+<text x="376.0" y="66.34" class="t" font-size="18" text-anchor="middle">Outbox</text>
+<text x="376.0" y="88.34" class="t" font-size="18" text-anchor="middle">publisher</text>
+<text x="376.0" y="114.18" class="m" font-size="15" text-anchor="middle">SKIP LOCKED</text>
+<rect class="box" x="312.0" y="202" width="128" height="118" rx="8"/>
+<text x="376.0" y="243.84" class="t" font-size="18" text-anchor="middle">Kafka</text>
+<text x="376.0" y="269.68" class="s" font-size="15" text-anchor="middle">requests</text>
+<text x="376.0" y="288.68" class="s" font-size="15" text-anchor="middle">topic</text>
+<rect class="box" x="156.0" y="202" width="128" height="118" rx="8"/>
+<text x="220.0" y="243.84" class="t" font-size="18" text-anchor="middle">Consumer</text>
+<text x="220.0" y="269.68" class="s" font-size="15" text-anchor="middle">dedup by</text>
+<text x="220.0" y="288.68" class="s" font-size="15" text-anchor="middle">event ID</text>
+<rect class="box" x="0.0" y="202" width="128" height="118" rx="8"/>
+<text x="64.0" y="243.84" class="t" font-size="18" text-anchor="middle">Retry, DLT</text>
+<text x="64.0" y="269.68" class="s" font-size="15" text-anchor="middle">3 attempts,</text>
+<text x="64.0" y="288.68" class="s" font-size="15" text-anchor="middle">then DLT</text>
+<path class="ln" d="M131.0 85.0 L152.0 85.0" marker-end="url(#a)"/>
+<path class="ln" d="M287.0 85.0 L308.0 85.0" marker-end="url(#a)"/>
+<path class="ln" d="M376.0 163 L376.0 198" marker-end="url(#a)"/>
+<path class="ln" d="M309.0 261.0 L288.0 261.0" marker-end="url(#a)"/>
+<path class="ln" d="M220.0 199 L220.0 164" marker-end="url(#a)"/>
+<path class="ln" d="M153.0 249.0 L132.0 249.0" marker-end="url(#a)"/>
+<path class="ln dash" d="M131.0 273.0 L152.0 273.0" marker-end="url(#a)"/>
+</svg>

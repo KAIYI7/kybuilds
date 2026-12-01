@@ -1,6 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base title={`Page not found — ${site.name}`} description="This page does not exist." noindex>
@@ -13,6 +16,23 @@ import { site } from '../site';
         <a class="btn" href="/">Home page</a>
         <a class="btn" href="/#projects">Projects</a>
       </div>
+      <section class="not-found-projects" aria-labelledby="not-found-projects">
+        <h2 id="not-found-projects">Or go straight to a project</h2>
+        <ul class="project-list">
+          {
+            projects.map((p) => (
+              <li>
+                <a href={`/projects/${p.id}/`}>
+                  <span class="project-list-title">
+                    {p.data.title} <span aria-hidden="true">→</span>
+                  </span>
+                  <span class="project-list-tagline">{p.data.tagline}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
     </div>
   </div>
 </Base>

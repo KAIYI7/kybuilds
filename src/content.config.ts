@@ -15,6 +15,9 @@ const projects = defineCollection({
     // Optional preview. Paths are under public/, e.g. /projects/kaipay/dashboard.jpg
     // Use a list of portrait screenshots to show phone screens side by side.
     cover: z.union([z.string(), z.array(z.string())]).optional(),
+    // Optional larger version shown on the project page at desktop widths,
+    // e.g. a detailed diagram whose `cover` is a compact one.
+    coverWide: z.string().optional(),
     coverAlt: z.string().optional(),
     // Captions describe only what the screenshot shows: a short label, then one sentence.
     coverLabel: z.string().optional(),

@@ -7,6 +7,8 @@
   --accent: #0f6e56;
   --accent-soft: #e3f1ec;
   --band: #f2efe9;
+  --on-accent: #ffffff;
+  --accent-strong: #0b5443;
   --cover-bg: 40% 90%;
   --cover-line: 35% 82%;
   --cover-ink: 45% 28%;
@@ -24,7 +26,10 @@
     --border: #2e302c;
     --accent: #5fd0ae;
     --accent-soft: #1d2f29;
-    --band: #1a1b19;
+    /* Light enough to tell the alternating sections apart from --bg. */
+    --band: #222420;
+    --on-accent: #131412;
+    --accent-strong: #86dec3;
     --cover-bg: 25% 17%;
     --cover-line: 25% 24%;
     --cover-ink: 50% 76%;
@@ -70,6 +75,35 @@ a:hover {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* The skip link's target. It takes focus so the next Tab continues from the
+   content, but it does not need an outline around the whole page. */
+main:focus {
+  outline: none;
+}
+
+/* Hidden until it receives keyboard focus, then shown in the top-left corner. */
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 h1,
@@ -129,7 +163,12 @@ li {
   padding-bottom: 1.5rem;
 }
 
+/* The brand and nav links get padding for a 44px tap target; the negative
+   margin cancels it, so the header keeps its height. */
 .brand {
+  display: inline-block;
+  padding: 0.5rem 0;
+  margin: -0.5rem 0;
   font-family: var(--mono);
   font-weight: 600;
   color: var(--text);
@@ -147,6 +186,9 @@ li {
 }
 
 .site-header nav a {
+  display: inline-block;
+  padding: 0.625rem 0;
+  margin: -0.625rem 0;
   color: var(--muted);
   text-decoration: none;
 }
@@ -156,11 +198,53 @@ li {
 }
 
 .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1.5rem;
   border-top: 1px solid var(--border);
-  padding-top: 1.5rem;
-  padding-bottom: 2.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 1.75rem;
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+/* When the page ends with a shaded band, the band's own bottom border is the
+   rule above the footer. */
+main:has(> .band.alt:last-child) + .site-footer {
+  border-top: 0;
+}
+
+.copyright {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links li {
+  margin: 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 /* Home */
@@ -168,10 +252,54 @@ li {
   padding: 3rem 0 4rem;
 }
 
+.hero h1 {
+  margin-bottom: 0.25rem;
+}
+
+.hero .role {
+  margin: 0 0 1.25rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
 .hero .lead {
   font-size: 1.1875rem;
   color: var(--muted);
   max-width: 36rem;
+}
+
+.hero .lead.key {
+  color: var(--text);
+}
+
+/* One line on wide screens; each fact on its own line on phones. A fact never
+   breaks in the middle. */
+.facts {
+  margin: 1.25rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.facts .fact {
+  white-space: nowrap;
+}
+
+.facts .sep {
+  color: var(--accent);
+  white-space: pre;
+}
+
+@media (max-width: 34rem) {
+  .facts .fact {
+    display: block;
+  }
+
+  .facts .sep {
+    display: none;
+  }
 }
 
 .links {
@@ -182,7 +310,10 @@ li {
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -195,6 +326,19 @@ li {
 .btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--on-accent);
 }
 
 .band {
@@ -268,6 +412,30 @@ li {
   padding: 0.25rem 0.5rem 0.25rem 0;
 }
 
+.card-cue {
+  display: block;
+  margin-top: 0.9rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.card-cue .arrow {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.card:hover .card-cue .arrow,
+.card:focus-visible .card-cue .arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-cue .arrow {
+    transition: none;
+  }
+}
+
 @media (max-width: 44rem) {
   .card {
     grid-template-columns: 1fr;
@@ -307,6 +475,10 @@ li {
 }
 
 /* A single screenshot is shown whole, at its own proportions. */
+.cover picture {
+  display: contents;
+}
+
 .cover.image {
   display: block;
   aspect-ratio: auto;
@@ -431,11 +603,29 @@ figcaption {
 }
 
 /* Project page */
+
+/* The padding makes a 44px tap target; the negative margin cancels it, so the
+   link sits where it did. */
 .back {
+  display: inline-block;
+  padding: 0.75rem 0;
+  margin: -0.75rem 0;
   font-family: var(--mono);
   font-size: 0.8125rem;
   color: var(--muted);
   text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+@media (max-width: 34rem) {
+  .back {
+    padding: 0.6rem 0;
+    margin: -0.6rem 0;
+    font-size: 1rem;
+  }
 }
 
 .project {
@@ -473,4 +663,128 @@ figcaption {
 
 .prose li {
   margin-bottom: 0.75rem;
+}
+
+/* On wide screens the cover and screenshots grow past the 48rem text column,
+   centred on it, so the detail in them can be read. Captions keep a readable
+   line length. Below 50rem they stay the width of the column. */
+@media (min-width: 50rem) {
+  .project .media {
+    --media: max(100%, min(64rem, 100vw - 2.5rem));
+    width: var(--media);
+    margin-inline: calc((100% - var(--media)) / 2);
+  }
+
+  .project .media figcaption {
+    max-width: 48rem;
+  }
+}
+
+.shot {
+  position: relative;
+}
+
+.shot-link {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.full-size {
+  display: inline-block;
+  padding: 0.8rem 0;
+  margin: -0.55rem 0 -0.8rem;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.full-size:hover {
+  text-decoration: underline;
+}
+
+/* Closing block: the repository again, then back to the list or on to the
+   next project. */
+.project-end {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-end .btn.primary {
+  padding: 0.65rem 1.1rem;
+  font-size: 1rem;
+}
+
+.project-end-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.project-end-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-end-links a:hover {
+  text-decoration: underline;
+}
+
+/* 404 */
+.not-found-projects {
+  margin-top: 3rem;
+}
+
+.not-found-projects h2 {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.not-found-projects h2::before {
+  display: none;
+}
+
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 36rem;
+}
+
+.project-list li {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.project-list li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.project-list a {
+  display: block;
+  padding: 0.75rem 0;
+  text-decoration: none;
+}
+
+.project-list-title {
+  display: block;
+  font-weight: 600;
+}
+
+.project-list-tagline {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.project-list a:hover .project-list-title {
+  text-decoration: underline;
 }
