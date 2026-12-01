@@ -48,7 +48,10 @@ const facts = ['Graduating January 2027', 'CGPA 3.97 / 4.00', 'Java, Spring Boot
         <span class="when">Jun 2026 – Nov 2026</span>
       </div>
       <p class="sub">Alphawave Innovations Sdn Bhd · Kuala Lumpur, Malaysia</p>
-      <p>Worked on the development and maintenance of payment platforms in Java and Spring Boot.</p>
+      <p>
+        Worked on the development and maintenance of the PayDibs and Syntrino Solutions payment
+        platforms in Java and Spring Boot.
+      </p>
       <ul>
         <li>
           Corrected merchant bank-inheritance and payout-transition logic so that independently
@@ -141,13 +144,18 @@ const facts = ['Graduating January 2027', 'CGPA 3.97 / 4.00', 'Java, Spring Boot
     <div class="wrap">
       <h2>Contact</h2>
       <p>
-        I'm looking for an entry-level backend or software engineering role in Singapore. The best
-        way to reach me is LinkedIn.
+        I'm looking for an entry-level backend or software engineering role in Singapore. Email me at{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a> or message me on LinkedIn.
+      </p>
+      <p>
+        My resume is available on request.{' '}
+        <a href={`mailto:${site.email}?subject=${encodeURIComponent('Resume request')}`}>Email me</a>{' '}
+        and I'll send you a copy.
       </p>
       <div class="links">
-        <a class="btn primary" href={site.linkedin}>LinkedIn</a>
+        <a class="btn primary" href={`mailto:${site.email}`}>Email</a>
+        <a class="btn" href={site.linkedin}>LinkedIn</a>
         <a class="btn" href={site.github}>GitHub</a>
-        {site.email && <a class="btn" href={`mailto:${site.email}`}>Email</a>}
       </div>
     </div>
   </section>

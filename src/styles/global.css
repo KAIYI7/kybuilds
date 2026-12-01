@@ -796,3 +796,16 @@ figcaption {
 .project-list a:hover .project-list-title {
   text-decoration: underline;
 }
+
+/* Phone screenshots in the gallery stay phone-sized and centred on a tinted
+   panel, instead of stretching to the full width. */
+.gallery .portrait .shot {
+  padding: 1.25rem;
+  background: var(--band);
+  border-radius: 8px;
+}
+
+.gallery .portrait .shot img {
+  width: min(100%, 18rem);
+  margin-inline: auto;
+}

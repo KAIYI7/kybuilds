@@ -62,13 +62,16 @@ const {
       gallery && (
         <section class="gallery">
           <h2>Screenshots</h2>
-          {gallery.map((g) => (
-            <figure class="media">
+          {gallery.map((g) => {
+            const size = imageSize(g.src);
+            const portrait = size.height > size.width;
+            return (
+            <figure class:list={['media', { portrait }]}>
               {/* The image stays an image (announced by its alt). Clicking it opens
                   the file through a mouse-only overlay; keyboard and screen-reader
                   users reach the same file through the "Open full size" link. */}
               <div class="shot">
-                <img src={g.src} alt={g.alt} loading="lazy" {...imageSize(g.src)} />
+                <img src={g.src} alt={g.alt} loading="lazy" {...size} />
                 <a class="shot-link" href={g.src} tabindex="-1" aria-hidden="true"></a>
               </div>
               <figcaption>
@@ -79,7 +82,8 @@ const {
                 </a>
               </figcaption>
             </figure>
-          ))}
+            );
+          })}
         </section>
       )
     }

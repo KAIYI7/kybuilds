@@ -7,5 +7,5 @@ export const site = {
   github: 'https://github.com/KAIYI7',
   linkedin: 'https://www.linkedin.com/in/leekaiyi',
   // Optional. Anything set here is visible to everyone and to scrapers.
-  email: '',
+  email: 'kaiyilee321@gmail.com',
 };

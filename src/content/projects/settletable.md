@@ -19,6 +19,14 @@ gallery:
     alt: Outstanding balances table and a form to record a reimbursement between two diners.
     label: Peer settlement
     caption: A suggested repayment, the balances still outstanding, and the form for recording a reimbursement between diners.
+  - src: /projects/settletable/receipt-review.jpg
+    alt: SettleTable receipt section with a scanned receipt photo, the local OCR scanner, and a staged candidate marked ready for review with the merchant name and 99.5% confidence.
+    label: Receipt OCR review
+    caption: A scanned receipt staged as a candidate, with the merchant and OCR confidence, waiting for review before its items are applied.
+  - src: /projects/settletable/diner-phone.jpg
+    alt: SettleTable on a phone, where diner Sam sets portions of nasi ikan and teh, both marked fully allocated.
+    label: Diner view on a phone
+    caption: A diner sets their portion of each item from their own phone. Both items shown are fully allocated.
 ---
 
 SettleTable is a self-hosted app for splitting a restaurant bill among a group. The hard part is getting everyone's share to add up to the receipt total exactly, once shared dishes, tax, service charge and discounts are involved.

@@ -13,6 +13,15 @@ cover:
 coverAlt: Three KLServeLink phone screens showing recommended services, a successful booking request and the dynamic pricing editor.
 coverLabel: Customer and provider screens
 coverCaption: "Left to right: recommended services, a booking request sent to the provider, and the provider's dynamic pricing caps."
+gallery:
+  - src: /projects/klservelink/recommendation-reasons.jpg
+    alt: KLServeLink recommended services, each with a list of reasons such as services the customer booked or viewed before.
+    label: Recommendation reasons
+    caption: Each recommended service lists why it is shown, based on the customer's past bookings and views.
+  - src: /projects/klservelink/provider-insights.jpg
+    alt: KLServeLink provider insights screen with forecast high-opportunity hours for the next seven days and a revenue trend chart.
+    label: Provider insights
+    caption: Forecast high-opportunity hours for the next seven days, and the provider's revenue from completed jobs over eight months.
 ---
 
 KLServeLink is a marketplace app connecting customers with service providers. Both roles use the same Flutter app.

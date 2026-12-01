@@ -24,6 +24,14 @@ gallery:
     alt: Journal detail for a payment refund with three ledger lines whose debits and credits both total RM 40.00.
     label: Refund journal
     caption: Three ledger lines for one refund. Debits and credits both total RM 40.00.
+  - src: /projects/kaipay/payment-details.jpg
+    alt: KaiPay payment details page showing the payment's steps from created to captured, a partially refunded status, its idempotency key and optimistic lock version, and one RM 40.00 refund.
+    label: Payment details
+    caption: "A partially refunded payment: the steps it went through from created to captured, its idempotency key and lock version, and one RM 40.00 refund against RM 120.00."
+  - src: /projects/kaipay/dead-letter-topic.jpg
+    alt: KaiPay DLT Explorer listing one dead-lettered record with its payment ID, original topic and partition, offset and timestamp.
+    label: Dead-letter topic
+    caption: A delivery that ended on the dead-letter topic, with its original topic, partition and offset. The view has no replay action.
 ---
 
 KaiPay is a simulated payment platform. It does not move real money. I built it to work through the problems that make payment backends hard: keeping the database and the message broker consistent, recovering from a crash mid-payment, and never refunding more than was captured.
