@@ -665,6 +665,14 @@ figcaption {
   margin-bottom: 0.75rem;
 }
 
+/* File paths and identifiers in the write-ups. Long paths wrap on phones
+   instead of pushing the page sideways. */
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
 /* On wide screens the cover and screenshots grow past the 48rem text column,
    centred on it, so the detail in them can be read. Captions keep a readable
    line length. Below 50rem they stay the width of the column. */

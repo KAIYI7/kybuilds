@@ -33,3 +33,23 @@ KaiPay is a simulated payment platform. It does not move real money. I built it 
 - **Transactional outbox.** Payment records and their event intents are written to PostgreSQL in one transaction. A publisher then sends the events to Apache Kafka with retries, giving at-least-once asynchronous delivery.
 - **Crash-recoverable authorization.** Authorization moves through three committed database stages, and simulator outcomes are stored durably. Kafka retry topics and consumer deduplication let processing resume without repeating a decision that is already final.
 - **Double-entry accounting.** Captures and refunds in MYR are recorded as journal entries in integer sen and validated to balance. Pessimistic row locking prevents over-refunding in the concurrent scenarios I tested.
+
+## How I tested it
+
+- Integration tests send concurrent partial refunds for one captured payment and check that the total refunded never goes above the captured amount, that the payment ends up fully refunded, and that every journal still balances.
+- Consumer tests deliver the same Kafka record again after it has already been processed, as happens when a consumer stops before committing its offset. They check that the simulated bank is asked only once and the payment state does not change. A second test delivers the same event from two threads at once.
+- The integration tests run against real PostgreSQL 16 and Kafka containers started by Testcontainers, not in-memory substitutes.
+
+## Design decisions
+
+- **A transactional outbox rather than publishing to Kafka from the request.** Publishing before the database commit can send an event for a payment that is then rolled back, and publishing after it leaves a crash window with no record that an event was due. The cost is that an event can be published twice, so consumers must handle duplicates.
+- **Retry topics rather than retrying on the main topic,** so later payments are not held up behind a failed one while it waits out its backoff. The cost is ordering: a retried event can be overtaken.
+- **Journals and ledger entries in integer sen rather than a stored balance column,** so every capture and refund keeps its history and no amount is stored as a floating-point value.
+
+## Where to look in the code
+
+- [`OutboxEventPublisher.java`](https://github.com/KAIYI7/KaiPay/blob/master/backend/src/main/java/com/lky/kaipay/outbox/service/OutboxEventPublisher.java): publishes outbox rows to Kafka, with retry scheduling.
+- [`PaymentEventOutboxRepository.java`](https://github.com/KAIYI7/KaiPay/blob/master/backend/src/main/java/com/lky/kaipay/outbox/repository/PaymentEventOutboxRepository.java): the `FOR UPDATE SKIP LOCKED` query that claims due rows.
+- [`AuthorizationRecoveryService.java`](https://github.com/KAIYI7/KaiPay/blob/master/backend/src/main/java/com/lky/kaipay/payment/service/AuthorizationRecoveryService.java): the committed authorization stages and replay checks.
+- [`RefundService.java`](https://github.com/KAIYI7/KaiPay/blob/master/backend/src/main/java/com/lky/kaipay/refund/service/RefundService.java): locks the payment, then checks the remaining refundable amount.
+- [`LedgerFinancialInvariantsIntegrationTest.java`](https://github.com/KAIYI7/KaiPay/blob/master/backend/src/test/java/com/lky/kaipay/ledger/service/LedgerFinancialInvariantsIntegrationTest.java): balanced-journal and concurrent-refund tests.
