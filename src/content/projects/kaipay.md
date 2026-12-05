@@ -47,6 +47,7 @@ KaiPay is a simulated payment platform. It does not move real money. I built it 
 - Integration tests send concurrent partial refunds for one captured payment and check that the total refunded never goes above the captured amount, that the payment ends up fully refunded, and that every journal still balances.
 - Consumer tests deliver the same Kafka record again after it has already been processed, as happens when a consumer stops before committing its offset. They check that the simulated bank is asked only once and the payment state does not change. A second test delivers the same event from two threads at once.
 - The integration tests run against real PostgreSQL 16 and Kafka containers started by Testcontainers, not in-memory substitutes.
+- A [GitHub Actions workflow](https://github.com/KAIYI7/KaiPay/actions/workflows/ci.yml) runs the backend tests, including the Testcontainers integration tests, and the frontend build and tests on every push and pull request to `master`.
 
 ## Design decisions
 
